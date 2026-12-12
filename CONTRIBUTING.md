@@ -1,87 +1,52 @@
-# Contributing To Geotia
+# Contributing to Geotia
 
-Geotia should be easy to work on from Codex, Claude Code, or a normal editor.
-Use GitHub as the shared source of truth; do not share a raw copy of the whole
-local workspace.
+Use [AGENTS.md](AGENTS.md) for the shared rules and [README.md](README.md)
+for the game, local storage and SlowGeo candidate pool.
 
-## First Setup
+## First setup
 
 ```bash
 git clone https://github.com/alfdalsbo/Geotia.git
 cd Geotia
-git switch geo-design-v2
 npm ci
 ```
 
-Create a local `.env.local` from `.env.example` and fill in any private values
-you need for the task. Keep `.env.local` private.
+Use Node.js 24 as in CI. If you need private values, copy `.env.example`
+to `.env.local` before starting the app with `npm run dev`.
 
-```powershell
-Copy-Item .env.example .env.local
-```
+## Daily workflow
 
 ```bash
-cp .env.example .env.local
-```
-
-Start the app locally:
-
-```bash
-npm run dev
-```
-
-## Daily Workflow
-
-Before starting new work:
-
-```bash
+git status --short --branch
 git fetch origin
-git switch geo-design-v2
+git switch main
 git pull --ff-only
-git switch -c codex/short-description
+git switch -c human/short-description
 ```
 
-Use a branch prefix that matches the worker: `codex/`, `claude/`, or `human/`.
-Keep each branch focused on one task.
+Preserve any local changes before switching branches. Keep each branch focused.
+Use `codex/`, `claude/` or `human/` as appropriate. The old `geo-design-v2`
+branch is preserved for comparison only.
 
-## Publishing Rule
+## Local files and the archive
 
-Changes that are meant to be shared or reviewed should be published to Vercel by
-default unless the task says otherwise. For feature and WIP work, publish a
-Vercel preview from the branch. Production deploys happen only from the
-configured production branch or after an explicit production-deploy request.
+`_lokalt/` is a **tracked archive**. Files committed there are visible on
+GitHub. Use the ignored `.tmp/` directory for scratch files and `.env.local`
+for local secrets. Never commit private data, dependencies, build output,
+test results, editor settings or application state from `.data/`.
 
-If work must stay private or unfinished, keep it in `_lokalt/` or on an
-unpushed local branch and label it as local-only in handoff notes.
+Share the GitHub repository instead of copying a local workspace. Leave source
+documents and media outside the repository untouched unless a change is requested.
 
-## What Stays Local
+## Verification and sharing
 
-Do not copy or commit machine-specific state:
+Run `npm run verify` for code changes. For visible changes also run
+`npm run verify:e2e` or a focused browser check on desktop and mobile.
+Push the branch to GitHub for review. Include changed files, checks, remaining
+risks and any deployments in the handoff.
 
-- `.git/` when sharing folders outside GitHub
-- `node_modules/`
-- `.next/`, `.vercel/`, `.data/`, `.artifacts/`, `test-results/`, `_lokalt/`
-- `.env.local` or any real secrets
-- local editor or agent settings
-
-The parent folder may contain source documents, spreadsheets, images, and video
-assets used as references. Treat those as source material and leave them alone
-unless the task explicitly asks for a change there.
-
-## Verification
-
-For normal code changes:
-
-```bash
-npm run verify
-```
-
-For visible UI changes, also run Playwright or a focused browser check:
-
-```bash
-npm run verify:e2e
-```
-
-Agents should report changed files, checks run, deployments created, and
-remaining risks. Publishing delegated to an agent means a Vercel preview unless
-production is explicitly requested.
+Only `main` can deploy automatically. A missing Preview is expected. Request
+a separate Preview only when a finished change needs a browser or runtime
+check that cannot be performed locally. For non-product changes, verify the
+GitHub commit without waiting for deployment. See the
+[build rules](AGENTS.md#geotia-vercel-transport).

@@ -18,7 +18,7 @@ intentionally points here; keep `AGENTS.md` as the canonical agent contract.
 
 ## Workspace
 
-- Work from this repository root. If you are opened in the parent folder, the active app workspace is `geotia-web`.
+- Work from this repository root. If opened elsewhere, verify the root with `git rev-parse --show-toplevel` and confirm that `origin` points to `alfdalsbo/Geotia`.
 - Treat `main` as the shared canonical base unless the user explicitly names another branch.
 - `geo-design-v2` is an older diverging development branch, not the default base. Do not merge, delete, or resurrect it implicitly; compare deliberately if old work there becomes relevant.
 - Treat `geotia-web-f7-clean` as a local reference/worktree only, not as the onboarding workspace for collaborators.
@@ -50,7 +50,7 @@ Do not split one logical connector-driven change into multiple `main` pushes. Di
 
 Geotia deliberately separates GitHub work from Vercel publication.
 
-- High-frequency work branches such as `codex/**`, `chatgpt/**`, `agent/**`, `research/**`, `docs/**` and related internal branch families are deploy-silent through `vercel.json`.
+- Only `main` is enabled for automatic deployments in `vercel.json`.
 - Do not try extra pushes when a branch does not create Preview; lack of Preview is normally intentional.
 - `scripts/vercel-ignore-build.mjs` owns the positive product boundary for `main`: `src/**`, `public/**`, `content/**` and relevant framework/package/Vercel configuration can trigger a build; docs, `_lokalt/`, GitHub workflows and operational helper scripts do not build by themselves.
 - If a finished feature actually needs Preview/browser/runtime verification, create at most one explicit candidate through the configured Vercel tooling. Do not use Vercel as the inner development loop.
